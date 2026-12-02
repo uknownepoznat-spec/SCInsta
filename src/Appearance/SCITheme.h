@@ -11,6 +11,13 @@
 + (UIColor *)cellSecondaryTextColor;
 + (UIColor *)borderColor;
 + (UIColor *)accentColor;
+// Liquid-glass tokens shared by the in-app menus, mirroring axonai.lol.
++ (UIColor *)glassSurfaceColor;
++ (UIColor *)glassBorderColor;
++ (UIColor *)accentSoftColor;
++ (UIColor *)accentLineColor;
++ (UIVisualEffectView *)glassBackdropWithFrame:(CGRect)frame;
++ (void)addGlowToView:(UIView *)view;
 + (UIColor *)nativeAccentColor;
 + (UIUserInterfaceStyle)interfaceStyle;
 + (NSString *)normalizedHex:(NSString *)hex;

@@ -3,9 +3,13 @@
 #import "SCILicenseConfig.h"
 #import "../Appearance/SCIBrandMarkView.h"
 #import <QuartzCore/QuartzCore.h>
+#import "../Appearance/SCITheme.h"
 
+static UIColor *SCILicenseBackgroundColor(void) {
+return [UIColor colorWithWhite:0.035 alpha:1];
+}
 static UIColor *SCILicenseActionColor(void) {
-    return [UIColor colorWithWhite:0.11 alpha:1];
+return [UIColor colorWithRed:0.345 green:0.396 blue:0.949 alpha:1];
 }
 static UIColor *SCILicenseAccentColor(void) {
     return UIColor.whiteColor;
@@ -38,7 +42,7 @@ static UIColor *SCILicenseAccentColor(void) {
     [super viewDidLoad];
     self.title = @"Peki Scripter V2";
     self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
-    self.view.backgroundColor = UIColor.blackColor;
+    self.view.backgroundColor = SCILicenseBackgroundColor();
     self.modalInPresentation = YES;
 
     UIScrollView *scroll = [UIScrollView new];
@@ -46,7 +50,9 @@ static UIColor *SCILicenseAccentColor(void) {
     scroll.translatesAutoresizingMaskIntoConstraints = NO;
     scroll.showsVerticalScrollIndicator = NO;
     scroll.keyboardDismissMode = UIScrollViewKeyboardDismissModeInteractive;
-    [self.view addSubview:scroll];
+    [SCITheme addGlowToView:self.view];
+[self.view insertSubview:[SCITheme glassBackdropWithFrame:self.view.bounds] atIndex:1];
+[self.view addSubview:scroll];
     UIView *content = [UIView new];
     content.translatesAutoresizingMaskIntoConstraints = NO;
     [scroll addSubview:content];
@@ -75,7 +81,7 @@ static UIColor *SCILicenseAccentColor(void) {
 
     self.keyField = [UITextField new];
     self.keyField.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Enter your licence"
-        attributes:@{NSForegroundColorAttributeName: [UIColor colorWithWhite:0.62 alpha:1]}];
+        attributes:@{NSForegroundColorAttributeName: [UIColor colorWithWhite:0.58 alpha:1]}];
     self.keyField.accessibilityLabel = @"Enter your licence";
     self.keyField.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
     self.keyField.adjustsFontForContentSizeCategory = YES;
@@ -88,12 +94,12 @@ static UIColor *SCILicenseAccentColor(void) {
     self.keyField.keyboardType = UIKeyboardTypeASCIICapable;
     self.keyField.returnKeyType = UIReturnKeyGo;
     self.keyField.enablesReturnKeyAutomatically = YES;
-    self.keyField.backgroundColor = [UIColor colorWithWhite:0.055 alpha:1];
-    self.keyField.textColor = UIColor.whiteColor;
-    self.keyField.tintColor = SCILicenseAccentColor();
-    self.keyField.layer.cornerRadius = 12;
-    self.keyField.layer.borderWidth = 1;
-    self.keyField.layer.borderColor = [UIColor colorWithWhite:0.40 alpha:1].CGColor;
+    self.keyField.backgroundColor = [UIColor colorWithWhite:1 alpha:0.05];
+self.keyField.textColor = UIColor.whiteColor;
+self.keyField.tintColor = SCILicenseAccentColor();
+self.keyField.layer.cornerRadius = 14;
+self.keyField.layer.borderWidth = 1;
+self.keyField.layer.borderColor = [[SCILicenseActionColor() colorWithAlphaComponent:0.45] CGColor];
     self.keyField.leftView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 16, 1)];
     self.keyField.leftViewMode = UITextFieldViewModeAlways;
     self.keyField.rightView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 16, 1)];
@@ -105,11 +111,11 @@ static UIColor *SCILicenseAccentColor(void) {
     UIButtonConfiguration *configuration = UIButtonConfiguration.filledButtonConfiguration;
     configuration.title = @"Activate";
     configuration.baseBackgroundColor = SCILicenseActionColor();
-    configuration.baseForegroundColor = UIColor.whiteColor;
-    configuration.cornerStyle = UIButtonConfigurationCornerStyleFixed;
-    configuration.background.cornerRadius = 12;
-    configuration.background.strokeWidth = 1;
-    configuration.background.strokeColor = [UIColor colorWithWhite:0.50 alpha:1];
+configuration.baseForegroundColor = UIColor.whiteColor;
+configuration.cornerStyle = UIButtonConfigurationCornerStyleFixed;
+configuration.background.cornerRadius = 14;
+configuration.background.strokeWidth = 1;
+configuration.background.strokeColor = [[SCILicenseActionColor() colorWithAlphaComponent:0.85] CGColor];
     configuration.contentInsets = NSDirectionalEdgeInsetsMake(16, 20, 16, 20);
     self.loginButton.configuration = configuration;
     self.loginButton.titleLabel.adjustsFontForContentSizeCategory = YES;
@@ -130,12 +136,12 @@ static UIColor *SCILicenseAccentColor(void) {
     UIButton *discord = [UIButton buttonWithType:UIButtonTypeSystem];
     UIButtonConfiguration *discordStyle = UIButtonConfiguration.filledButtonConfiguration;
     discordStyle.title = @"Join Discord";
-    discordStyle.baseBackgroundColor = [UIColor colorWithWhite:0.055 alpha:1];
-    discordStyle.baseForegroundColor = SCILicenseAccentColor();
-    discordStyle.cornerStyle = UIButtonConfigurationCornerStyleFixed;
-    discordStyle.background.cornerRadius = 12;
-    discordStyle.background.strokeWidth = 1;
-    discordStyle.background.strokeColor = [UIColor colorWithWhite:0.40 alpha:1];
+    discordStyle.baseBackgroundColor = [UIColor colorWithWhite:1 alpha:0.05];
+discordStyle.baseForegroundColor = UIColor.whiteColor;
+discordStyle.cornerStyle = UIButtonConfigurationCornerStyleFixed;
+discordStyle.background.cornerRadius = 14;
+discordStyle.background.strokeWidth = 1;
+discordStyle.background.strokeColor = [[UIColor whiteColor] colorWithAlphaComponent:0.12];
     discordStyle.contentInsets = NSDirectionalEdgeInsetsMake(14, 20, 14, 20);
     discord.configuration = discordStyle;
     discord.titleLabel.adjustsFontForContentSizeCategory = YES;

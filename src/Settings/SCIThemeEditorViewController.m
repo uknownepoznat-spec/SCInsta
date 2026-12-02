@@ -30,11 +30,22 @@
     self.overrideUserInterfaceStyle = SCITheme.interfaceStyle;
     self.navigationController.overrideUserInterfaceStyle = SCITheme.interfaceStyle;
     self.view.backgroundColor = SCITheme.backgroundColor;
-    self.tableView.backgroundColor = SCITheme.backgroundColor;
+self.tableView.backgroundColor = UIColor.clearColor;
+ self.tableView.separatorColor = SCITheme.glassBorderColor;
+if (![self.view viewWithTag:9071]) {
+UIView *glow = [[UIView alloc] initWithFrame:self.view.bounds];
+glow.tag = 9071;
+glow.userInteractionEnabled = NO;
+[self.view insertSubview:glow atIndex:0];
+[SCITheme addGlowToView:glow];
+UIVisualEffectView *backdrop = [SCITheme glassBackdropWithFrame:self.view.bounds];
+[self.view insertSubview:backdrop atIndex:1];
+}
     self.tableView.tintColor = SCITheme.accentColor;
     UINavigationBarAppearance *bar = [UINavigationBarAppearance new];
-    [bar configureWithOpaqueBackground];
-    bar.backgroundColor = SCITheme.backgroundColor;
+    [bar configureWithTransparentBackground];
+bar.backgroundColor = [SCITheme.backgroundColor colorWithAlphaComponent:0.55];
+bar.backgroundEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial];
     bar.shadowColor = UIColor.clearColor;
     bar.titleTextAttributes = @{NSForegroundColorAttributeName: SCITheme.textColor};
     self.navigationController.navigationBar.standardAppearance = bar;
@@ -42,9 +53,10 @@
     self.navigationController.navigationBar.compactAppearance = bar;
     self.navigationController.navigationBar.tintColor = SCITheme.accentColor;
     for (UITableViewCell *cell in self.tableView.visibleCells) {
-        UIBackgroundConfiguration *background = [UIBackgroundConfiguration listGroupedCellConfiguration];
-        background.backgroundColor = SCITheme.surfaceColor;
-        cell.backgroundConfiguration = background;
+ UIBackgroundConfiguration *background = [UIBackgroundConfiguration listGroupedCellConfiguration];
+background.backgroundColor = [SCITheme.surfaceColor colorWithAlphaComponent:0.62];
+background.visualEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial];
+cell.backgroundConfiguration = background;
         UIListContentConfiguration *content = (UIListContentConfiguration *)cell.contentConfiguration;
         if ([content isKindOfClass:UIListContentConfiguration.class]) {
             content.textProperties.color = SCITheme.cellTextColor;
@@ -114,9 +126,10 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:nil];
-    UIBackgroundConfiguration *background = [UIBackgroundConfiguration listGroupedCellConfiguration];
-    background.backgroundColor = SCITheme.surfaceColor;
-    cell.backgroundConfiguration = background;
+ UIBackgroundConfiguration *background = [UIBackgroundConfiguration listGroupedCellConfiguration];
+background.backgroundColor = [SCITheme.surfaceColor colorWithAlphaComponent:0.62];
+background.visualEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial];
+cell.backgroundConfiguration = background;
     UIListContentConfiguration *content = cell.defaultContentConfiguration;
     content.textProperties.color = SCITheme.cellTextColor;
     content.secondaryTextProperties.color = SCITheme.cellSecondaryTextColor;

@@ -7,8 +7,19 @@ static UIColor *SCISettingsBackground(void) {
     return SCITheme.backgroundColor;
 }
 
-static UIColor *SCISettingsSurface(void) {
-    return SCITheme.surfaceColor;
+// Rows are glass panels: translucent fill over a live blur, the card look from axonai.lol.
+static UIBackgroundConfiguration *SCISettingsRowBackground(void) {
+ UIBackgroundConfiguration *background = [UIBackgroundConfiguration listGroupedCellConfiguration];
+background.backgroundColor = [SCITheme.surfaceColor colorWithAlphaComponent:0.62];
+background.visualEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial];
+return background;
+}
+
+static void SCISettingsAttachGlass(UIViewController *controller) {
+if (!controller) return;
+[SCITheme addGlowToView:controller.view];
+UIVisualEffectView *blur = [SCITheme glassBackdropWithFrame:controller.view.bounds];
+[controller.view insertSubview:blur atIndex:MIN(1, (NSInteger)controller.view.subviews.count)];
 }
 
 static UILabel *SCISettingsLabel(NSString *text, CGFloat size, UIFontWeight weight, UIColor *color) {
@@ -93,14 +104,15 @@ static UILabel *SCISettingsLabel(NSString *text, CGFloat size, UIFontWeight weig
     self.tableView.dataSource = self;
     self.tableView.contentInset = UIEdgeInsetsMake(0, 0, 24, 0);
     self.tableView.delegate = self;
-    self.tableView.backgroundColor = SCISettingsBackground();
-    self.tableView.tintColor = SCITheme.accentColor;
-    self.tableView.separatorColor = SCITheme.borderColor;
-    self.tableView.rowHeight = UITableViewAutomaticDimension;
+    self.tableView.backgroundColor = UIColor.clearColor;
+self.tableView.tintColor = SCITheme.accentColor;
+ self.tableView.separatorColor = SCITheme.glassBorderColor;
+self.tableView.rowHeight = UITableViewAutomaticDimension;
     self.tableView.estimatedRowHeight = 52;
     self.tableView.sectionHeaderTopPadding = 8;
     self.tableView.keyboardDismissMode = UIScrollViewKeyboardDismissModeOnDrag;
     [self.view addSubview:self.tableView];
+SCISettingsAttachGlass(self);
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(settingsUpdated:)
         name:SCISettingsDidChangeNotification object:nil];
 }
@@ -109,9 +121,10 @@ static UILabel *SCISettingsLabel(NSString *text, CGFloat size, UIFontWeight weig
     self.overrideUserInterfaceStyle = SCITheme.interfaceStyle;
     self.navigationController.overrideUserInterfaceStyle = SCITheme.interfaceStyle;
     UINavigationBarAppearance *navigationAppearance = [UINavigationBarAppearance new];
-    [navigationAppearance configureWithOpaqueBackground];
-    navigationAppearance.backgroundColor = SCISettingsBackground();
-    navigationAppearance.shadowColor = UIColor.clearColor;
+    [navigationAppearance configureWithTransparentBackground];
+navigationAppearance.backgroundColor = [SCISettingsBackground() colorWithAlphaComponent:0.55];
+navigationAppearance.backgroundEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial];
+navigationAppearance.shadowColor = UIColor.clearColor;
     navigationAppearance.titleTextAttributes = @{
         NSForegroundColorAttributeName: SCITheme.textColor,
         NSFontAttributeName: [UIFont systemFontOfSize:16 weight:UIFontWeightSemibold]
@@ -121,10 +134,10 @@ static UILabel *SCISettingsLabel(NSString *text, CGFloat size, UIFontWeight weig
     self.navigationController.navigationBar.compactAppearance = navigationAppearance;
     self.navigationController.navigationBar.tintColor = SCITheme.textColor;
     self.view.backgroundColor = SCISettingsBackground();
-    self.tableView.backgroundColor = SCISettingsBackground();
-    self.tableView.tintColor = SCITheme.accentColor;
-    self.tableView.separatorColor = SCITheme.borderColor;
-    self.navigationItem.searchController.searchBar.tintColor = SCITheme.accentColor;
+self.tableView.backgroundColor = UIColor.clearColor;
+self.tableView.tintColor = SCITheme.accentColor;
+ self.tableView.separatorColor = SCITheme.glassBorderColor;
+self.navigationItem.searchController.searchBar.tintColor = SCITheme.accentColor;
 }
 
 - (void)settingsUpdated:(NSNotification *)notification {
@@ -203,9 +216,7 @@ static UILabel *SCISettingsLabel(NSString *text, CGFloat size, UIFontWeight weig
     
     UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
     UIListContentConfiguration *cellContentConfig = cell.defaultContentConfiguration;
-    UIBackgroundConfiguration *background = [UIBackgroundConfiguration listGroupedCellConfiguration];
-    background.backgroundColor = SCISettingsSurface();
-    cell.backgroundConfiguration = background;
+    cell.backgroundConfiguration = SCISettingsRowBackground();
     cell.tintColor = SCITheme.accentColor;
     cellContentConfig.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(12, 16, 12, 16);
     cellContentConfig.textProperties.font = [[UIFontMetrics defaultMetrics]

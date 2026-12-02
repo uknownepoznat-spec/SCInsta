@@ -1,6 +1,7 @@
 #import "SCITheme.h"
 #import "../Utils.h"
 #import <objc/runtime.h>
+#import <QuartzCore/QuartzCore.h>
 #import <math.h>
 
 @interface SCIWindowAppearanceState : NSObject
@@ -14,6 +15,37 @@
 
 static char SCIWindowAppearanceKey;
 static NSUInteger SCIThemeRevision = 1;
+
+// Soft radial blurple wash, the same light the site puts behind its glass cards.
+@interface SCIGlowView : UIView
+@end
+
+@implementation SCIGlowView
++ (Class)layerClass { return [CAGradientLayer class]; }
+- (instancetype)initWithFrame:(CGRect)frame {
+if ((self = [super initWithFrame:frame])) {
+self.userInteractionEnabled = NO;
+self.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+[self refreshGlow];
+}
+return self;
+}
+- (void)refreshGlow {
+CAGradientLayer *layer = (CAGradientLayer *)self.layer;
+UIColor *accent = [UIColor colorWithRed:88 / 255.0 green:101 / 255.0 blue:242 / 255.0 alpha:1];
+layer.type = kCAGradientLayerRadial;
+layer.colors = @[(id)[accent colorWithAlphaComponent:0.26].CGColor,
+(id)[accent colorWithAlphaComponent:0.06].CGColor,
+(id)UIColor.clearColor.CGColor];
+layer.locations = @[@0.0, @0.42, @1.0];
+layer.startPoint = CGPointMake(0.5, 0.0);
+layer.endPoint = CGPointMake(1.0, 0.85);
+}
+- (void)layoutSubviews {
+[super layoutSubviews];
+((CAGradientLayer *)self.layer).frame = self.bounds;
+}
+@end
 
 static CGFloat SCILuminance(UIColor *color) {
     CGFloat red = 0, green = 0, blue = 0, alpha = 1;
@@ -73,7 +105,7 @@ static BOOL SCILiveContainerOwnsRoot(UIViewController *root) {
     dispatch_once(&once, ^{
         // id, display name, background, surface, accent. Solid colors only.
         NSArray *rows = @[
-            @[@"carbon", @"Peki V2", @"000000", @"0E0E0E", @"FFFFFF"],
+            @[@"carbon", @"Axon AI", @"090A0C", @"121417", @"5865F2"],
             @[@"midnight", @"Midnight", @"0C111B", @"151E2C", @"80ADFF"],
             @[@"graphite", @"Graphite", @"171717", @"242424", @"C9CED6"],
             @[@"oled", @"OLED black", @"000000", @"0B0B0B", @"E4E8EF"],
@@ -171,6 +203,23 @@ static BOOL SCILiveContainerOwnsRoot(UIViewController *root) {
     }
     return accents[selection] ? [self colorFromHex:accents[selection] fallback:UIColor.systemBlueColor]
         : [self colorForComponent:@"accent"];
+}
+
++ (UIColor *)glassSurfaceColor { return [UIColor colorWithWhite:1 alpha:0.05]; }
++ (UIColor *)glassBorderColor { return [UIColor colorWithWhite:1 alpha:0.10]; }
++ (UIColor *)accentSoftColor { return [[self accentColor] colorWithAlphaComponent:0.14]; }
++ (UIColor *)accentLineColor { return [[self accentColor] colorWithAlphaComponent:0.55]; }
++ (UIVisualEffectView *)glassBackdropWithFrame:(CGRect)frame {
+UIVisualEffectView *backdrop = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial]];
+backdrop.frame = frame;
+backdrop.userInteractionEnabled = NO;
+backdrop.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+return backdrop;
+}
++ (void)addGlowToView:(UIView *)view {
+if (!view) return;
+SCIGlowView *glow = [[SCIGlowView alloc] initWithFrame:view.bounds];
+[view insertSubview:glow atIndex:0];
 }
 
 + (UIColor *)nativeAccentColor {
