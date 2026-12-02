@@ -35,9 +35,9 @@ CAGradientLayer *layer = (CAGradientLayer *)self.layer;
 UIColor *accent = [UIColor colorWithRed:88 / 255.0 green:101 / 255.0 blue:242 / 255.0 alpha:1];
 layer.type = kCAGradientLayerRadial;
 layer.colors = @[(id)[accent colorWithAlphaComponent:0.30].CGColor,
-(id)[accent colorWithAlphaComponent:0.10].CGColor,
+(id)[accent colorWithAlphaComponent:0.08].CGColor,
 (id)UIColor.clearColor.CGColor];
-layer.locations = @[@0.0, @0.45, @1.0];
+layer.locations = @[@0.0, @0.32, @0.62];
 layer.startPoint = CGPointMake(0.5, 0.0);
 layer.endPoint = CGPointMake(1.0, 1.0);
 }
@@ -207,11 +207,46 @@ static BOOL SCILiveContainerOwnsRoot(UIViewController *root) {
 
 + (UIColor *)glassSurfaceColor { return [UIColor colorWithWhite:1 alpha:0.05]; }
 + (UIColor *)glassBorderColor { return [UIColor colorWithWhite:1 alpha:0.10]; }
-+ (UIBackgroundConfiguration *)glassRowConfiguration {
-UIBackgroundConfiguration *background = [UIBackgroundConfiguration listGroupedCellConfiguration];
-background.backgroundColor = [UIColor colorWithWhite:1 alpha:0.06];
-background.visualEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial];
-return background;
++ (UIColor *)panelColor { return [self colorFromHex:@"0B0B0B" fallback:UIColor.blackColor]; }
++ (UIView *)cardView {
+UIView *card = [[UIView alloc] initWithFrame:CGRectZero];
+card.backgroundColor = [self panelColor];
+card.layer.cornerRadius = 20;
+card.layer.cornerCurve = kCACornerCurveContinuous;
+card.layer.borderWidth = 1;
+card.layer.borderColor = [[self accentColor] colorWithAlphaComponent:0.30].CGColor;
+card.layer.shadowColor = UIColor.blackColor.CGColor;
+card.layer.shadowOpacity = 0.38;
+card.layer.shadowRadius = 10;
+card.layer.shadowOffset = CGSizeMake(0, 6);
+card.layer.masksToBounds = NO;
+return card;
+}
+
++ (void)applyCardToCell:(UITableViewCell *)cell {
+if (!cell) return;
+UIView *card = [cell.contentView viewWithTag:9072];
+if (!card) {
+card = [self cardView];
+card.tag = 9072;
+card.userInteractionEnabled = NO;
+card.layer.shadowOpacity = 0;
+[cell.contentView insertSubview:card atIndex:0];
+}
+cell.backgroundColor = UIColor.clearColor;
+card.frame = UIEdgeInsetsInsetRect(cell.contentView.bounds, UIEdgeInsetsMake(3, 14, 3, 14));
+}
+
++ (void)applyFrostedHeader:(UITableViewHeaderFooterView *)header {
+if (!header) return;
+UIVisualEffectView *blur = (UIVisualEffectView *)header.backgroundView;
+if (![blur isKindOfClass:UIVisualEffectView.class]) {
+blur = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial]];
+blur.contentView.backgroundColor = [[self backgroundColor] colorWithAlphaComponent:0.72];
+header.backgroundView = blur;
+}
+header.contentView.backgroundColor = UIColor.clearColor;
+header.layer.borderWidth = 0;
 }
 
 + (UIColor *)accentSoftColor { return [[self accentColor] colorWithAlphaComponent:0.14]; }

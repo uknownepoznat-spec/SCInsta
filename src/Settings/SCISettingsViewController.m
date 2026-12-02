@@ -7,7 +7,7 @@ static UIColor *SCISettingsBackground(void) {
     return SCITheme.backgroundColor;
 }
 
-// Puts the site's blurple wash behind the list so the glass rows have something to refract.
+// Puts the site's blurple wash behind the list, like the glow under the cards on axonai.lol.
  static void SCISettingsAttachGlass(UIViewController *controller) {
  if (!controller) return;
  if ([controller.view viewWithTag:9071]) return;
@@ -40,6 +40,7 @@ static UILabel *SCISettingsLabel(NSString *text, CGFloat size, UIFontWeight weig
 ///
 
 @implementation SCISettingsViewController
+
 
 - (instancetype)initWithTitle:(NSString *)title sections:(NSArray *)sections reduceMargin:(BOOL)reduceMargin {
     self = [super init];
@@ -120,7 +121,7 @@ SCISettingsAttachGlass(self);
     [navigationAppearance configureWithTransparentBackground];
 navigationAppearance.backgroundColor = [SCISettingsBackground() colorWithAlphaComponent:0.55];
 navigationAppearance.backgroundEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial];
-navigationAppearance.shadowColor = UIColor.clearColor;
+navigationAppearance.shadowColor = [SCITheme.accentColor colorWithAlphaComponent:0.30];
     navigationAppearance.titleTextAttributes = @{
         NSForegroundColorAttributeName: SCITheme.textColor,
         NSFontAttributeName: [UIFont systemFontOfSize:16 weight:UIFontWeightSemibold]
@@ -212,9 +213,9 @@ self.navigationItem.searchController.searchBar.tintColor = SCITheme.accentColor;
     
     UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
     UIListContentConfiguration *cellContentConfig = cell.defaultContentConfiguration;
- cell.backgroundConfiguration = [SCITheme glassRowConfiguration];
+ cell.backgroundColor = UIColor.clearColor;
     cell.tintColor = SCITheme.accentColor;
-    cellContentConfig.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(12, 16, 12, 16);
+    cellContentConfig.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(13, 30, 13, 30);
     cellContentConfig.textProperties.font = [[UIFontMetrics defaultMetrics]
         scaledFontForFont:[UIFont systemFontOfSize:16 weight:UIFontWeightRegular]];
     cellContentConfig.textProperties.color = SCITheme.cellTextColor;
@@ -340,6 +341,7 @@ self.navigationItem.searchController.searchBar.tintColor = SCITheme.accentColor;
     }
     
     cell.contentConfiguration = cellContentConfig;
+ [SCITheme applyCardToCell:cell];
 
     return cell;
 }
@@ -362,9 +364,19 @@ self.navigationItem.searchController.searchBar.tintColor = SCITheme.accentColor;
 
 #pragma mark - UITableViewDelegate
 
+- (void)tableView:(UITableView *)tableView willDisplayFooterView:(UIView *)view forSection:(NSInteger)section {
+ if (![view isKindOfClass:[UITableViewHeaderFooterView class]]) return;
+ view.backgroundColor = UIColor.clearColor;
+ UILabel *label = ((UITableViewHeaderFooterView *)view).textLabel;
+ label.textColor = [SCITheme.secondaryTextColor colorWithAlphaComponent:0.72];
+ label.font = [UIFont systemFontOfSize:11 weight:UIFontWeightRegular];
+}
+
 - (void)tableView:(UITableView *)tableView willDisplayHeaderView:(UIView *)view forSection:(NSInteger)section {
     if (![view isKindOfClass:[UITableViewHeaderFooterView class]]) return;
-    UILabel *label = ((UITableViewHeaderFooterView *)view).textLabel;
+ [SCITheme applyFrostedHeader:(UITableViewHeaderFooterView *)view];
+ view.backgroundColor = UIColor.clearColor;
+ UILabel *label = ((UITableViewHeaderFooterView *)view).textLabel;
     label.textColor = SCITheme.secondaryTextColor;
     label.font = [[UIFontMetrics defaultMetrics] scaledFontForFont:[UIFont systemFontOfSize:11 weight:UIFontWeightBold]];
 }

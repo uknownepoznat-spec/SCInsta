@@ -8,7 +8,7 @@
 @end
 
 @implementation SCIThemeEditorViewController
-- (instancetype)init { return [super initWithStyle:UITableViewStyleInsetGrouped]; }
+- (instancetype)init { return [super initWithStyle:UITableViewStylePlain]; }
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -51,12 +51,13 @@ bar.backgroundEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltr
     self.navigationController.navigationBar.compactAppearance = bar;
     self.navigationController.navigationBar.tintColor = SCITheme.accentColor;
     for (UITableViewCell *cell in self.tableView.visibleCells) {
- cell.backgroundConfiguration = [SCITheme glassRowConfiguration];
+ cell.backgroundColor = UIColor.clearColor;
  UIListContentConfiguration *content = (UIListContentConfiguration *)cell.contentConfiguration;
         if ([content isKindOfClass:UIListContentConfiguration.class]) {
             content.textProperties.color = SCITheme.cellTextColor;
-            content.secondaryTextProperties.color = SCITheme.cellSecondaryTextColor;
+ content.secondaryTextProperties.color = SCITheme.cellSecondaryTextColor;
             cell.contentConfiguration = content;
+ [SCITheme applyCardToCell:cell];
         }
     }
 }
@@ -103,6 +104,23 @@ bar.backgroundEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltr
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return self.mode.selectedSegmentIndex == 0 ? SCITheme.presets.count : (section == 0 ? 3 : 2);
 }
+- (void)tableView:(UITableView *)tableView willDisplayFooterView:(UIView *)view forSection:(NSInteger)section {
+ if (![view isKindOfClass:[UITableViewHeaderFooterView class]]) return;
+ view.backgroundColor = UIColor.clearColor;
+ UILabel *label = ((UITableViewHeaderFooterView *)view).textLabel;
+ label.textColor = [SCITheme.secondaryTextColor colorWithAlphaComponent:0.72];
+ label.font = [UIFont systemFontOfSize:11 weight:UIFontWeightRegular];
+}
+
+- (void)tableView:(UITableView *)tableView willDisplayHeaderView:(UIView *)view forSection:(NSInteger)section {
+ if (![view isKindOfClass:[UITableViewHeaderFooterView class]]) return;
+ view.backgroundColor = UIColor.clearColor;
+ [SCITheme applyFrostedHeader:(UITableViewHeaderFooterView *)view];
+ UILabel *label = ((UITableViewHeaderFooterView *)view).textLabel;
+ label.textColor = SCITheme.secondaryTextColor;
+ label.font = [[UIFontMetrics defaultMetrics] scaledFontForFont:[UIFont systemFontOfSize:11 weight:UIFontWeightBold]];
+}
+
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     return self.mode.selectedSegmentIndex == 0 ? nil : (section == 0 ? @"Colors" : nil);
 }
@@ -121,9 +139,10 @@ bar.backgroundEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltr
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:nil];
- cell.backgroundConfiguration = [SCITheme glassRowConfiguration];
+ cell.backgroundColor = UIColor.clearColor;
     UIListContentConfiguration *content = cell.defaultContentConfiguration;
     content.textProperties.color = SCITheme.cellTextColor;
+ content.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(13, 30, 13, 30);
     content.secondaryTextProperties.color = SCITheme.cellSecondaryTextColor;
     if (self.mode.selectedSegmentIndex == 0) {
         NSDictionary *preset = SCITheme.presets[indexPath.row];
@@ -155,6 +174,7 @@ bar.backgroundEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltr
         if (indexPath.row == 1) content.textProperties.color = UIColor.systemRedColor;
     }
     cell.contentConfiguration = content;
+ [SCITheme applyCardToCell:cell];
     return cell;
 }
 
