@@ -13,6 +13,8 @@
 + (UIColor *)accentColor;
 // Liquid-glass tokens shared by the in-app menus, mirroring axonai.lol.
 + (UIColor *)glassSurfaceColor;
+// Rows are glass cards: translucent fill, live blur, hairline stroke.
++ (UIBackgroundConfiguration *)glassRowConfiguration;
 + (UIColor *)glassBorderColor;
 + (UIColor *)accentSoftColor;
 + (UIColor *)accentLineColor;

@@ -51,7 +51,6 @@ static UIColor *SCILicenseAccentColor(void) {
     scroll.showsVerticalScrollIndicator = NO;
     scroll.keyboardDismissMode = UIScrollViewKeyboardDismissModeInteractive;
     [SCITheme addGlowToView:self.view];
-[self.view insertSubview:[SCITheme glassBackdropWithFrame:self.view.bounds] atIndex:1];
 [self.view addSubview:scroll];
     UIView *content = [UIView new];
     content.translatesAutoresizingMaskIntoConstraints = NO;

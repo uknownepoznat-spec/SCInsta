@@ -7,20 +7,16 @@ static UIColor *SCISettingsBackground(void) {
     return SCITheme.backgroundColor;
 }
 
-// Rows are glass panels: translucent fill over a live blur, the card look from axonai.lol.
-static UIBackgroundConfiguration *SCISettingsRowBackground(void) {
- UIBackgroundConfiguration *background = [UIBackgroundConfiguration listGroupedCellConfiguration];
-background.backgroundColor = [SCITheme.surfaceColor colorWithAlphaComponent:0.62];
-background.visualEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial];
-return background;
-}
-
-static void SCISettingsAttachGlass(UIViewController *controller) {
-if (!controller) return;
-[SCITheme addGlowToView:controller.view];
-UIVisualEffectView *blur = [SCITheme glassBackdropWithFrame:controller.view.bounds];
-[controller.view insertSubview:blur atIndex:MIN(1, (NSInteger)controller.view.subviews.count)];
-}
+// Puts the site's blurple wash behind the list so the glass rows have something to refract.
+ static void SCISettingsAttachGlass(UIViewController *controller) {
+ if (!controller) return;
+ if ([controller.view viewWithTag:9071]) return;
+ UIView *glow = [[UIView alloc] initWithFrame:controller.view.bounds];
+ glow.tag = 9071;
+ glow.userInteractionEnabled = NO;
+ [controller.view insertSubview:glow atIndex:0];
+ [SCITheme addGlowToView:glow];
+ }
 
 static UILabel *SCISettingsLabel(NSString *text, CGFloat size, UIFontWeight weight, UIColor *color) {
     UILabel *label = [UILabel new];
@@ -102,14 +98,14 @@ static UILabel *SCISettingsLabel(NSString *text, CGFloat size, UIFontWeight weig
     self.tableView = [[UITableView alloc] initWithFrame:self.view.bounds style:UITableViewStyleInsetGrouped];
     self.tableView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     self.tableView.dataSource = self;
-    self.tableView.contentInset = UIEdgeInsetsMake(0, 0, 24, 0);
+ self.tableView.contentInset = UIEdgeInsetsMake(8, 0, 32, 0);
     self.tableView.delegate = self;
     self.tableView.backgroundColor = UIColor.clearColor;
 self.tableView.tintColor = SCITheme.accentColor;
- self.tableView.separatorColor = SCITheme.glassBorderColor;
+ self.tableView.separatorColor = UIColor.clearColor;
 self.tableView.rowHeight = UITableViewAutomaticDimension;
     self.tableView.estimatedRowHeight = 52;
-    self.tableView.sectionHeaderTopPadding = 8;
+ self.tableView.sectionHeaderTopPadding = 18;
     self.tableView.keyboardDismissMode = UIScrollViewKeyboardDismissModeOnDrag;
     [self.view addSubview:self.tableView];
 SCISettingsAttachGlass(self);
@@ -136,7 +132,7 @@ navigationAppearance.shadowColor = UIColor.clearColor;
     self.view.backgroundColor = SCISettingsBackground();
 self.tableView.backgroundColor = UIColor.clearColor;
 self.tableView.tintColor = SCITheme.accentColor;
- self.tableView.separatorColor = SCITheme.glassBorderColor;
+ self.tableView.separatorColor = UIColor.clearColor;
 self.navigationItem.searchController.searchBar.tintColor = SCITheme.accentColor;
 }
 
@@ -216,7 +212,7 @@ self.navigationItem.searchController.searchBar.tintColor = SCITheme.accentColor;
     
     UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];
     UIListContentConfiguration *cellContentConfig = cell.defaultContentConfiguration;
-    cell.backgroundConfiguration = SCISettingsRowBackground();
+ cell.backgroundConfiguration = [SCITheme glassRowConfiguration];
     cell.tintColor = SCITheme.accentColor;
     cellContentConfig.directionalLayoutMargins = NSDirectionalEdgeInsetsMake(12, 16, 12, 16);
     cellContentConfig.textProperties.font = [[UIFontMetrics defaultMetrics]

@@ -34,12 +34,12 @@ return self;
 CAGradientLayer *layer = (CAGradientLayer *)self.layer;
 UIColor *accent = [UIColor colorWithRed:88 / 255.0 green:101 / 255.0 blue:242 / 255.0 alpha:1];
 layer.type = kCAGradientLayerRadial;
-layer.colors = @[(id)[accent colorWithAlphaComponent:0.26].CGColor,
-(id)[accent colorWithAlphaComponent:0.06].CGColor,
+layer.colors = @[(id)[accent colorWithAlphaComponent:0.30].CGColor,
+(id)[accent colorWithAlphaComponent:0.10].CGColor,
 (id)UIColor.clearColor.CGColor];
-layer.locations = @[@0.0, @0.42, @1.0];
+layer.locations = @[@0.0, @0.45, @1.0];
 layer.startPoint = CGPointMake(0.5, 0.0);
-layer.endPoint = CGPointMake(1.0, 0.85);
+layer.endPoint = CGPointMake(1.0, 1.0);
 }
 - (void)layoutSubviews {
 [super layoutSubviews];
@@ -207,6 +207,13 @@ static BOOL SCILiveContainerOwnsRoot(UIViewController *root) {
 
 + (UIColor *)glassSurfaceColor { return [UIColor colorWithWhite:1 alpha:0.05]; }
 + (UIColor *)glassBorderColor { return [UIColor colorWithWhite:1 alpha:0.10]; }
++ (UIBackgroundConfiguration *)glassRowConfiguration {
+UIBackgroundConfiguration *background = [UIBackgroundConfiguration listGroupedCellConfiguration];
+background.backgroundColor = [UIColor colorWithWhite:1 alpha:0.06];
+background.visualEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial];
+return background;
+}
+
 + (UIColor *)accentSoftColor { return [[self accentColor] colorWithAlphaComponent:0.14]; }
 + (UIColor *)accentLineColor { return [[self accentColor] colorWithAlphaComponent:0.55]; }
 + (UIVisualEffectView *)glassBackdropWithFrame:(CGRect)frame {
