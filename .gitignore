@@ -55,3 +55,12 @@ livecontainer
 
 src/**/wip.x
 src/**/wip.xm
+
+# License server dependencies, state and secrets
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+*.key
