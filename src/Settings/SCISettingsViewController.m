@@ -103,7 +103,7 @@ static UILabel *SCISettingsLabel(NSString *text, CGFloat size, UIFontWeight weig
     self.tableView.delegate = self;
     self.tableView.backgroundColor = UIColor.clearColor;
 self.tableView.tintColor = SCITheme.accentColor;
- self.tableView.separatorColor = UIColor.clearColor;
+ self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
 self.tableView.rowHeight = UITableViewAutomaticDimension;
     self.tableView.estimatedRowHeight = 52;
  self.tableView.sectionHeaderTopPadding = 18;
@@ -119,9 +119,9 @@ SCISettingsAttachGlass(self);
     self.navigationController.overrideUserInterfaceStyle = SCITheme.interfaceStyle;
     UINavigationBarAppearance *navigationAppearance = [UINavigationBarAppearance new];
     [navigationAppearance configureWithTransparentBackground];
-navigationAppearance.backgroundColor = [SCISettingsBackground() colorWithAlphaComponent:0.55];
-navigationAppearance.backgroundEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial];
-navigationAppearance.shadowColor = [SCITheme.accentColor colorWithAlphaComponent:0.30];
+ navigationAppearance.backgroundColor = UIColor.clearColor;
+ navigationAppearance.backgroundEffect = nil;
+ navigationAppearance.shadowColor = UIColor.clearColor;
     navigationAppearance.titleTextAttributes = @{
         NSForegroundColorAttributeName: SCITheme.textColor,
         NSFontAttributeName: [UIFont systemFontOfSize:16 weight:UIFontWeightSemibold]
@@ -133,7 +133,7 @@ navigationAppearance.shadowColor = [SCITheme.accentColor colorWithAlphaComponent
     self.view.backgroundColor = SCISettingsBackground();
 self.tableView.backgroundColor = UIColor.clearColor;
 self.tableView.tintColor = SCITheme.accentColor;
- self.tableView.separatorColor = UIColor.clearColor;
+ self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
 self.navigationItem.searchController.searchBar.tintColor = SCITheme.accentColor;
 }
 
@@ -374,7 +374,7 @@ self.navigationItem.searchController.searchBar.tintColor = SCITheme.accentColor;
 
 - (void)tableView:(UITableView *)tableView willDisplayHeaderView:(UIView *)view forSection:(NSInteger)section {
     if (![view isKindOfClass:[UITableViewHeaderFooterView class]]) return;
- [SCITheme applyFrostedHeader:(UITableViewHeaderFooterView *)view];
+
  view.backgroundColor = UIColor.clearColor;
  UILabel *label = ((UITableViewHeaderFooterView *)view).textLabel;
     label.textColor = SCITheme.secondaryTextColor;

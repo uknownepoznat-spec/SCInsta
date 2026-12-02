@@ -13,11 +13,10 @@
 + (UIColor *)accentColor;
 // Liquid-glass tokens shared by the in-app menus, mirroring axonai.lol.
 + (UIColor *)glassSurfaceColor;
-// Site card: #0b0b0b panel, 20pt radius, 1pt blurple border and a soft drop shadow.
+// Barely-there glass card: 3% white fill and a hairline blurple edge.
 + (UIColor *)panelColor;
 + (UIView *)cardView;
 + (void)applyCardToCell:(UITableViewCell *)cell;
-+ (void)applyFrostedHeader:(UITableViewHeaderFooterView *)header;
 + (UIColor *)glassBorderColor;
 + (UIColor *)accentSoftColor;
 + (UIColor *)accentLineColor;

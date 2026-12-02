@@ -210,19 +210,14 @@ static BOOL SCILiveContainerOwnsRoot(UIViewController *root) {
 + (UIColor *)panelColor { return [self colorFromHex:@"0B0B0B" fallback:UIColor.blackColor]; }
 + (UIView *)cardView {
 UIView *card = [[UIView alloc] initWithFrame:CGRectZero];
-card.backgroundColor = [self panelColor];
+card.backgroundColor = [UIColor colorWithWhite:1 alpha:0.03];
 card.layer.cornerRadius = 20;
 card.layer.cornerCurve = kCACornerCurveContinuous;
-card.layer.borderWidth = 1;
-card.layer.borderColor = [[self accentColor] colorWithAlphaComponent:0.30].CGColor;
-card.layer.shadowColor = UIColor.blackColor.CGColor;
-card.layer.shadowOpacity = 0.38;
-card.layer.shadowRadius = 10;
-card.layer.shadowOffset = CGSizeMake(0, 6);
+card.layer.borderWidth = 0.5;
+card.layer.borderColor = [[self accentColor] colorWithAlphaComponent:0.22].CGColor;
 card.layer.masksToBounds = NO;
 return card;
 }
-
 + (void)applyCardToCell:(UITableViewCell *)cell {
 if (!cell) return;
 UIView *card = [cell.contentView viewWithTag:9072];
@@ -231,24 +226,16 @@ card = [self cardView];
 card.tag = 9072;
 card.userInteractionEnabled = NO;
 card.layer.shadowOpacity = 0;
+card.translatesAutoresizingMaskIntoConstraints = NO;
 [cell.contentView insertSubview:card atIndex:0];
+[NSLayoutConstraint activateConstraints:@[
+[card.leadingAnchor constraintEqualToAnchor:cell.contentView.leadingAnchor constant:14],
+[card.trailingAnchor constraintEqualToAnchor:cell.contentView.trailingAnchor constant:-14],
+[card.topAnchor constraintEqualToAnchor:cell.contentView.topAnchor constant:3],
+[card.bottomAnchor constraintEqualToAnchor:cell.contentView.bottomAnchor constant:-3]]];
 }
 cell.backgroundColor = UIColor.clearColor;
-card.frame = UIEdgeInsetsInsetRect(cell.contentView.bounds, UIEdgeInsetsMake(3, 14, 3, 14));
 }
-
-+ (void)applyFrostedHeader:(UITableViewHeaderFooterView *)header {
-if (!header) return;
-UIVisualEffectView *blur = (UIVisualEffectView *)header.backgroundView;
-if (![blur isKindOfClass:UIVisualEffectView.class]) {
-blur = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial]];
-blur.contentView.backgroundColor = [[self backgroundColor] colorWithAlphaComponent:0.72];
-header.backgroundView = blur;
-}
-header.contentView.backgroundColor = UIColor.clearColor;
-header.layer.borderWidth = 0;
-}
-
 + (UIColor *)accentSoftColor { return [[self accentColor] colorWithAlphaComponent:0.14]; }
 + (UIColor *)accentLineColor { return [[self accentColor] colorWithAlphaComponent:0.55]; }
 + (UIVisualEffectView *)glassBackdropWithFrame:(CGRect)frame {

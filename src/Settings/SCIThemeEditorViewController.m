@@ -31,7 +31,7 @@
     self.navigationController.overrideUserInterfaceStyle = SCITheme.interfaceStyle;
     self.view.backgroundColor = SCITheme.backgroundColor;
 self.tableView.backgroundColor = UIColor.clearColor;
- self.tableView.separatorColor = UIColor.clearColor;
+ self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
 if (![self.view viewWithTag:9071]) {
 UIView *glow = [[UIView alloc] initWithFrame:self.view.bounds];
 glow.tag = 9071;
@@ -42,8 +42,8 @@ glow.userInteractionEnabled = NO;
     self.tableView.tintColor = SCITheme.accentColor;
     UINavigationBarAppearance *bar = [UINavigationBarAppearance new];
     [bar configureWithTransparentBackground];
-bar.backgroundColor = [SCITheme.backgroundColor colorWithAlphaComponent:0.55];
-bar.backgroundEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial];
+ bar.backgroundColor = UIColor.clearColor;
+ bar.backgroundEffect = nil;
     bar.shadowColor = UIColor.clearColor;
     bar.titleTextAttributes = @{NSForegroundColorAttributeName: SCITheme.textColor};
     self.navigationController.navigationBar.standardAppearance = bar;
@@ -115,7 +115,7 @@ bar.backgroundEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltr
 - (void)tableView:(UITableView *)tableView willDisplayHeaderView:(UIView *)view forSection:(NSInteger)section {
  if (![view isKindOfClass:[UITableViewHeaderFooterView class]]) return;
  view.backgroundColor = UIColor.clearColor;
- [SCITheme applyFrostedHeader:(UITableViewHeaderFooterView *)view];
+
  UILabel *label = ((UITableViewHeaderFooterView *)view).textLabel;
  label.textColor = SCITheme.secondaryTextColor;
  label.font = [[UIFontMetrics defaultMetrics] scaledFontForFont:[UIFont systemFontOfSize:11 weight:UIFontWeightBold]];
